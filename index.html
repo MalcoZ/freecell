@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><!-- build 27 -->
+<html lang="en"><!-- build 30 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -7,11 +7,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FreeCell">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#a6b2c4">
 <title>FreeCell</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&display=swap" rel="stylesheet">
-<script>try{var _s=JSON.parse(localStorage.getItem('fc:settings')||'{}'),_t=_s.theme||'light';if(_t!=='auto')document.documentElement.setAttribute('data-theme',_t)}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<script>(function(){var t='auto';try{t=JSON.parse(localStorage.getItem('fc:settings')||'{}').theme||'auto'}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
 <style>
 :root{
   --base-top:#f1f2f5; --base-bot:#f1f2f5; --pat:rgba(17,20,30,.085);
@@ -22,6 +25,7 @@
   --accent:#2f5bea; --accent-soft:rgba(47,91,234,.16); --accent-ink:#ffffff;
   --sh:rgba(17,20,30,.22); --scrim:rgba(17,20,30,.40); --panel:#ffffff;
   --ease:cubic-bezier(.4,0,.1,1);
+  color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -38,6 +42,7 @@
   }
 }
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --base-top:#13151a; --base-bot:#13151a; --pat:rgba(255,255,255,.07);
   --glass:#1c1f26; --glass-line:rgba(255,255,255,.08); --chip:#1c1f26;
   --ink:#f1f3f7; --ink-soft:#aab1c2;
@@ -47,6 +52,10 @@
   --sh:rgba(0,0,0,.55); --scrim:rgba(0,0,0,.55); --panel:#1c1f26;
 }
 *,*::before,*::after{box-sizing:border-box}
+/* Some browsers darken every page themselves, e.g. Firefox's Website Dark Mode inverts the colors.
+   This game has its own dark theme, so those filters are cancelled here and Theme in the Menu decides. */
+:root:root,:root:root body{filter:none!important;-webkit-filter:none!important}
+:root:root img,:root:root video,:root:root picture,:root:root svg,:root:root canvas:not(.bgfx){filter:none!important;-webkit-filter:none!important}
 *{touch-action:manipulation;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 html.zoomed,html.zoomed *{touch-action:auto!important}
@@ -94,8 +103,6 @@ body{
 .btn:disabled{opacity:.35;cursor:default;transform:none;background:transparent}
 .btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .bar .btn{flex:1;min-width:0;padding:0 6px;gap:6px;white-space:nowrap;font-size:14.5px}
-#scene svg{transition:transform .8s var(--ease)}
-#scene.spun svg{transform:rotate(180deg)}
 .btn svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn.solid{background:var(--accent);color:var(--accent-ink)}
 .btn.solid:hover{filter:brightness(1.08);background:var(--accent)}
@@ -208,6 +215,21 @@ body.reviewing .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 62px)}
 .daily{margin:0 0 18px;padding:14px;border-radius:18px;background:var(--slot-bg);border:1px solid var(--glass-line)}
 .daily .btn{width:100%}
 .dailystatus{margin:10px 2px 0!important;font-size:14px!important}
+@media (max-width:420px){#mainBar .btn{flex-direction:column;gap:3px;font-size:12px;min-height:54px;padding:0 2px}}
+.actions.stack{flex-direction:column}
+.actions.stack .btn{width:100%;min-width:0}
+.colorpick{margin:0 0 16px}
+.colorpick .label{display:block;font-size:15px;font-weight:600;margin:0 0 10px}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;background:none;border:0;cursor:pointer;font:600 13px 'Manrope',system-ui,sans-serif;color:var(--ink-soft);touch-action:manipulation}
+.swatch i{position:relative;display:block;width:100%;aspect-ratio:1.35;border-radius:14px;box-shadow:inset 0 0 0 1px var(--glass-line);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.swatch i::after{content:"";position:absolute;right:16%;bottom:18%;width:22%;height:44%;border-radius:4px;background:var(--card);box-shadow:0 0 0 1px var(--card-edge),0 2px 5px var(--sh);transition:transform .45s var(--ease)}
+.swatch[aria-pressed="true"]{color:var(--ink)}
+.swatch[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
+.swatch[aria-pressed="true"] i::after{transform:rotate(-8deg) translateY(-2px)}
+.swatch:active i{transform:scale(.96)}
+.swatch:focus-visible{outline:none}
+.swatch:focus-visible i{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
 .sharebox{display:flex;gap:8px;margin-bottom:16px}
 .chmsg{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;font:600 16px 'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--slot-bg);border:1px solid var(--glass-line);border-radius:14px;padding:11px 13px;min-height:46px;-webkit-user-select:text;user-select:text}
 .chmsg::placeholder{color:var(--ink-soft);font-weight:500}
@@ -290,8 +312,8 @@ details.how p{font-size:14px;margin:6px 0 0}
   <main id="board" class="board" aria-label="FreeCell table"></main>
   <nav class="bar" id="mainBar" aria-label="Game controls">
     <button class="btn" id="undo" type="button" title="Undo (U)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
+    <button class="btn" id="btnRestart" type="button" title="Restart this deal (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.35-5.65"/><path d="M4 4.5V9h4.5"/></svg>Restart</button>
     <button class="btn" id="hint" type="button" title="Hint (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.6 11.9c.7.5 1.1 1.2 1.1 2.1h5c0-.9.4-1.6 1.1-2.1A6.5 6.5 0 0 0 12 2.5z"/></svg>Hint</button>
-    <button class="btn" id="scene" type="button" title="Randomize background (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Scene</button>
     <button class="btn" id="menu" type="button" title="Menu (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   </nav>
   <div id="rcard" class="rcard" hidden aria-live="polite"></div>
@@ -316,7 +338,6 @@ details.how p{font-size:14px;margin:6px 0 0}
     </div>
     <div class="actions">
       <button class="btn soft" id="btnNew" type="button">New deal</button>
-      <button class="btn soft" id="btnRestart" type="button">Restart this deal</button>
       <button class="btn soft" id="btnReview" type="button">Review this game</button>
       <button class="btn soft" id="btnInfo" type="button">About this deal</button>
       <button class="btn soft needs-api" id="btnBoard" type="button">Leaderboard for this deal</button>
@@ -353,7 +374,7 @@ details.how p{font-size:14px;margin:6px 0 0}
       <p>Today’s deal is the same for everyone on the same date, so you can compare scores with friends. Solve it on consecutive days to build a daily streak.</p>
       <p>Your score starts at 10,000 and drops 40 points per move and 2 points per second, so one move costs the same as 20 seconds. Fewer moves matter most.</p>
       <p>Review replays your game move by move and rates each move, like a chess review, with a better option where there was one. Hints always follow a line that leads to a win. Your moves stay on this device and are forgotten when you start a new deal.</p>
-      <p>The Scene button randomizes the animated background: new colors and new shapes every time.</p>
+      <p>Restart starts this deal over. Deal new cards from the Menu.</p>
       <p>Tap a card once and it moves to the best spot: a foundation first, then a matching column, then a free cell. To choose the spot yourself, drag the card or run of cards. Moving a run needs enough free cells and empty columns.</p>
     </details>
     <button class="btn soft close" id="btnClose" type="button">Close</button>
@@ -422,7 +443,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 let stats = Object.assign({ played: 0, won: 0, streak: 0, bestMoves: null, bestTime: null, bestScore: null }, store.get('fc:stats', {}));
-let settings = Object.assign({ auto: true, theme: 'light', sound: true, name: '' }, store.get('fc:settings', {}));
+let settings = Object.assign({ auto: true, theme: 'auto', sound: true, name: '', colors: 'slate' }, store.get('fc:settings', {}));
 
 function mulberry32(a) {
   return function () {
@@ -1025,6 +1046,7 @@ function updateHud() {
   }
   hudDeal.textContent = G.daily ? 'Daily #' + G.daily.n : '#' + G.seed;
   undoBtn.disabled = busy || reviewing || autoRuns > 0 || G.won || !G.hist.length;
+  $('#btnRestart').disabled = busy || reviewing;
   hintBtn.disabled = busy || reviewing || G.won;
 }
 setInterval(() => {
@@ -1512,7 +1534,7 @@ function openDlg(id) {
   $('#toast').classList.remove('show');
   if (id === 'menuDlg') { renderDailyStatus(); renderStats(); $('#optAuto').checked = settings.auto; $('#optSound').checked = settings.sound; $('#nameInput').value = settings.name || ''; }
   scrim.hidden = false; menuDlg.hidden = id !== 'menuDlg'; winDlg.hidden = id !== 'winDlg'; lbDlg.hidden = id !== 'lbDlg'; recDlg.hidden = id !== 'recDlg'; infoDlg.hidden = id !== 'infoDlg';
-  const first = id === 'menuDlg' ? $('#btnNew') : id === 'lbDlg' ? $('#lbClose') : id === 'recDlg' ? $('#btnRec') : id === 'infoDlg' ? $('#infoClose') : $('#btnWinNew');
+  const first = id === 'menuDlg' ? $('#btnDaily') : id === 'lbDlg' ? $('#lbClose') : id === 'recDlg' ? $('#btnRec') : id === 'infoDlg' ? $('#infoClose') : $('#btnWinNew');
   setTimeout(() => first.focus(), 0);
 }
 function closeDlgs() {
@@ -1523,9 +1545,9 @@ scrim.addEventListener('click', e => { if (e.target !== scrim) return; if (!menu
 $('#menu').addEventListener('click', () => openDlg('menuDlg'));
 $('#btnClose').addEventListener('click', closeDlgs);
 $('#btnNew').addEventListener('click', () => newDeal(randomSeed()));
-$('#btnRestart').addEventListener('click', () => newDeal(G.seed));
+$('#btnRestart').addEventListener('click', () => newDeal(G.seed, G.daily));
 $('#btnWinNew').addEventListener('click', () => newDeal(randomSeed()));
-$('#btnWinReplay').addEventListener('click', () => newDeal(G.seed));
+$('#btnWinReplay').addEventListener('click', () => newDeal(G.seed, G.daily));
 function playNumber() {
   const n = Number($('#dealInput').value);
   if (!Number.isInteger(n) || n < 1 || n > 999999) { toast('Enter a deal number from 1 to 999999.'); return; }
@@ -1552,14 +1574,7 @@ const BG_SCALE = 3;
 /* Curated scenes. Each has a light and a dark version: a ground color (g) and three pool colors (a, b, c).
    Pools differ from the ground in hue more than brightness, so the cards always stand out. No reds or pinks. */
 const SCENES = [
-  { id: 'sage',     light: { g: '#a9bba8', a: '#86a28f', b: '#c6bb92', c: '#9bb3a2' }, dark: { g: '#121c17', a: '#1e3328', b: '#2b2a1d', c: '#182821' } },
-  { id: 'slate',    light: { g: '#a6b2c4', a: '#8496b2', b: '#bdb5a3', c: '#9cadbf' }, dark: { g: '#101725', a: '#1c2c48', b: '#28233d', c: '#15243a' } },
-  { id: 'sand',     light: { g: '#cbbd9e', a: '#b6a37a', b: '#a7ae94', c: '#d3c2a0' }, dark: { g: '#1b1711', a: '#32281a', b: '#24281c', c: '#2a2317' } },
-  { id: 'dusk',     light: { g: '#aba7c3', a: '#8d88b1', b: '#b3bfcc', c: '#9f9abc' }, dark: { g: '#15111d', a: '#291f3f', b: '#1a2537', c: '#221b32' } },
-  { id: 'ocean',    light: { g: '#9fbcc4', a: '#7ba3b1', b: '#a9c2b4', c: '#8fb2bf' }, dark: { g: '#0d1a1f', a: '#16323b', b: '#1a2e2a', c: '#132830' } },
-  { id: 'moss',     light: { g: '#b3b894', a: '#959d6f', b: '#c2b58a', c: '#a3ab84' }, dark: { g: '#151710', a: '#262c18', b: '#2e2a19', c: '#1e2414' } },
-  { id: 'graphite', light: { g: '#b4b6bb', a: '#979ba4', b: '#c3bdb2', c: '#a6abb4' }, dark: { g: '#121316', a: '#22252c', b: '#2a2723', c: '#1b1d22' } },
-  { id: 'clay',     light: { g: '#c7ad9a', a: '#b0907b', b: '#c9b99a', c: '#bba08d' }, dark: { g: '#1c1411', a: '#33231c', b: '#2c261b', c: '#261b16' } }
+  { id: 'slate', name: 'Slate', light: { g: '#a6b2c4', a: '#8496b2', b: '#bdb5a3', c: '#9cadbf' }, dark: { g: '#101725', a: '#1c2c48', b: '#28233d', c: '#15243a' } },
 ];
 // Where the color pools sit (centers and radii as fractions of the screen). Kept low and at the edges, away from the cards.
 const LAYOUT_TALL = [ // phones and narrow windows
@@ -1586,9 +1601,8 @@ function hexHue(hex) {
   let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
   return Math.round(h * 60 + 360) % 360;
 }
-function makeScene() {
-  let pick;
-  do { pick = pickOne(SCENES); } while (scene && pick === scene.def);
+function makeScene(id) {
+  const pick = SCENES.find(s => s.id === id) || SCENES[0];
   // each pick varies a little: mirrored or not, pools nudged, its own slow drift
   const mirror = Math.random() < .5;
   const vary = L => L.map(p => ({
@@ -1623,11 +1637,21 @@ function applyPalette() {
   st.setProperty('--accent', dark ? `hsl(${h},55%,72%)` : `hsl(${h},45%,34%)`);
   st.setProperty('--accent-soft', dark ? `hsla(${h},55%,72%,.24)` : `hsla(${h},45%,34%,.16)`);
   st.setProperty('--accent-ink', dark ? '#0d1020' : '#ffffff');
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', pal.g);
+  renderSwatches();
+}
+function renderSwatches() {
+  const dark = isDark();
+  document.querySelectorAll('[data-colors]').forEach(b => {
+    const s = SCENES.find(x => x.id === b.dataset.colors), p = s[dark ? 'dark' : 'light'];
+    b.querySelector('i').style.background = `radial-gradient(120% 90% at 15% 100%, ${p.a} 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, ${p.b} 0%, transparent 65%), ${p.g}`;
+    b.setAttribute('aria-pressed', String(scene && scene.def.id === s.id));
+  });
 }
 
 function applyTheme() {
-  if (settings.theme === 'auto') document.documentElement.removeAttribute('data-theme');
-  else document.documentElement.setAttribute('data-theme', settings.theme);
+  document.documentElement.setAttribute('data-theme', isDark() ? 'dark' : 'light');
   document.querySelectorAll('[data-theme-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeOpt === settings.theme)));
   applyPalette();
   if (reduceMotion && scene) renderBg(performance.now());
@@ -1652,9 +1676,10 @@ function resizeBg() {
   bgCtx.setTransform(1 / BG_SCALE, 0, 0, 1 / BG_SCALE, 0, 0);
   if (reduceMotion && scene) renderBg(performance.now());
 }
-function newScene(announce) {
+function setColors(id) {
+  if (scene && scene.def.id === id) return;
   prevScene = scene;
-  scene = makeScene();
+  scene = makeScene(id);
   applyPalette();
   if (reduceMotion) { prevScene = null; renderBg(performance.now()); }
 }
@@ -1667,14 +1692,23 @@ function newScene(announce) {
     document.querySelector('.grain').style.backgroundImage = `url(${g.toDataURL()})`;
   } catch (e) {}
 })();
+function cancelForcedDark() {
+  const root = document.documentElement, body = document.body;
+  if (!body) return;
+  const rf = getComputedStyle(root).filter || '', stuck = /invert/.test(rf), countered = body.dataset.counter === '1';
+  if (stuck && !countered) { body.style.setProperty('filter', rf, 'important'); body.dataset.counter = '1'; }
+  else if (!stuck && countered) { body.style.removeProperty('filter'); delete body.dataset.counter; }
+}
+setInterval(cancelForcedDark, 1200);
+window.addEventListener('pageshow', cancelForcedDark);
 window.addEventListener('resize', resizeBg);
-if (darkMQ.addEventListener) darkMQ.addEventListener('change', () => { applyPalette(); if (reduceMotion && scene) renderBg(performance.now()); });
+if (darkMQ.addEventListener) darkMQ.addEventListener('change', () => { if (settings.theme === 'auto') applyTheme(); });
 document.querySelectorAll('[data-theme-opt]').forEach(b => b.addEventListener('click', () => { settings.theme = b.dataset.themeOpt; store.set('fc:settings', settings); applyTheme(); }));
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { cancelAnimationFrame(bgRaf); bgRaf = 0; } else startBg();
 });
-$('#scene').addEventListener('click', e => { e.currentTarget.classList.toggle('spun'); newScene(true); });
-resizeBg(); newScene(false); applyTheme(); startBg();
+document.querySelectorAll('[data-colors]').forEach(b => b.addEventListener('click', () => { settings.colors = b.dataset.colors; store.set('fc:settings', settings); setColors(settings.colors); }));
+resizeBg(); setColors(settings.colors); applyTheme(); startBg();
 
 window.addEventListener('keydown', e => {
   if (!scrim.hidden) {
@@ -1694,7 +1728,7 @@ window.addEventListener('keydown', e => {
   if (k === 'u' || (k === 'z' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); undo(); }
   else if (k === 'h') showHint();
   else if (k === 'm') openDlg('menuDlg');
-  else if (k === 'b') { $('#scene').classList.toggle('spun'); newScene(true); }
+  else if (k === 'r') newDeal(G.seed, G.daily);
   else if (k === 'escape') clearSel();
 });
 
