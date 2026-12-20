@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><!-- build 37 -->
+<html lang="en" data-theme="dark"><!-- build 40 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -217,7 +217,8 @@ body.reviewing .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 62px)}
 .lbnote{font-size:14px;color:var(--ink-soft);margin:0 0 14px}
 .row input[type=text]{width:150px}
 .daily{margin:0 0 18px;padding:14px;border-radius:18px;background:var(--slot-bg);border:1px solid var(--glass-line)}
-.daily .btn{width:100%}
+.pair{display:flex;gap:10px;margin:0 0 10px}
+.pair .btn{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px}
 .dailystatus{margin:10px 2px 0!important;font-size:14px!important}
 @media (max-width:420px){#mainBar .btn{flex-direction:column;gap:3px;font-size:12px;min-height:54px;padding:0 2px}}
 .actions.stack{flex-direction:column}
@@ -235,9 +236,40 @@ body.reviewing .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 62px)}
 .swatch:focus-visible{outline:none}
 .swatch:focus-visible i{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
 .sharebox{display:flex;gap:8px;margin-bottom:16px}
-#btnReply{flex-basis:100%}
 .chmsg{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;font:600 16px 'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--slot-bg);border:1px solid var(--glass-line);border-radius:14px;padding:11px 13px;min-height:46px;-webkit-user-select:text;user-select:text}
 .chmsg::placeholder{color:var(--ink-soft);font-weight:500}
+.chdlg{text-align:center}
+.chdlg .chkick{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.chdlg h2{font-size:26px;line-height:1.2;margin:0 0 6px}
+.chdlg .chscore{display:block;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#e6e9f2,#a9b4dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chdlg .chquote{margin:12px auto 0;max-width:30ch;font-size:17px;font-style:italic;color:var(--ink)}
+.chdlg .chsub{margin:12px 0 20px;color:var(--ink-soft);font-size:16px}
+.chdlg .btn{width:100%;min-height:54px;font-size:17px}
+.chdlg .chmeta{margin:0;color:var(--ink-soft);font-size:15px}
+.wbtns{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.wbtns .btn{width:100%;min-height:52px;font-size:16px;gap:8px}
+.windlg .winnote{margin:12px 0 0;font-weight:700;color:var(--ink)}
+.windlg .winnote.good{color:#b9c6ff}
+.windlg .mini{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:4px}
+.windlg .mini .chscore{display:inline;font-size:34px;margin:0}
+.windlg .flbl{display:block;text-align:left;font-size:13px;font-weight:700;color:var(--ink-soft);margin:14px 4px 6px}
+.windlg .chmsg{margin:0}
+.windlg .sharebox{margin:12px 0 0}
+.instdlg .instic{position:relative;width:84px;height:84px;margin:2px auto 16px;border-radius:22px;background:linear-gradient(180deg,#1c2b4b,#0a101c);box-shadow:0 10px 30px -10px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.instdlg .instic span{position:absolute;top:16px;width:32px;height:46px;border-radius:6px;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.instdlg .instic .c1{left:15px;background:#c8cedb;color:#c0313e;transform:rotate(-13deg)}
+.instdlg .instic .c2{left:35px;background:#e4e8ef;color:#171a22;transform:rotate(9deg);animation:nudgecard 2.4s var(--ease) .6s infinite}
+@keyframes nudgecard{0%,70%,100%{transform:rotate(9deg)}80%{transform:rotate(14deg) translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.instdlg .instic .c2{animation:none}}
+.instdlg h2{font-size:23px}
+.steps2{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;text-align:left}
+.steps2 li{display:flex;align-items:center;gap:12px;background:var(--slot-bg);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.35}
+.steps2 .num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:13px}
+.shareic{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.linkbtn{display:block;margin:10px auto 0;min-height:44px;color:var(--ink-soft)}
+.windlg #winShare,.windlg #winMain{animation:fadeup .35s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.windlg #winShare,.windlg #winMain{animation:none}}
 .sharebox input{flex:1;min-width:0;font:600 16px 'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--slot-bg);border:1px solid var(--glass-line);border-radius:14px;padding:10px 12px;min-height:46px;-webkit-user-select:text;user-select:text}
 .dealchip{font:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:manipulation}
 .dealchip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -347,25 +379,19 @@ details.how p{font-size:14px;margin:6px 0 0}
       <h2 id="menuTitle">Menu</h2>
       <button class="xbtn" id="btnClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="daily">
-      <button class="btn solid" id="btnDaily" type="button">Play today’s deal</button>
-      <p id="dailyStatus" class="dailystatus"></p>
+    <div class="pair">
+      <button class="btn solid" id="btnDaily" type="button">Today’s game</button>
+      <button class="btn soft" id="btnRandom" type="button">Random game</button>
     </div>
     <div class="actions">
-      <button class="btn soft" id="btnNew" type="button">New deal</button>
       <button class="btn soft" id="btnReview" type="button">Review this game</button>
       <button class="btn soft" id="btnInfo" type="button">About this deal</button>
       <button class="btn soft needs-api" id="btnBoard" type="button">Leaderboard for this deal</button>
-      <button class="btn soft" id="btnInstall" type="button">Add to Home Screen</button>
     </div>
     <div class="row">
       <span>Play deal number</span>
       <input id="dealInput" type="number" min="1" max="999999" inputmode="numeric" placeholder="1–999999" aria-label="Deal number">
       <button class="btn soft" id="btnPlay" type="button">Play</button>
-    </div>
-    <div class="row">
-      <span>Your name</span>
-      <input id="nameInput" type="text" maxlength="20" placeholder="Player" autocomplete="nickname" aria-label="Your name for challenges and the leaderboard">
     </div>
     <label class="check"><input type="checkbox" id="optAuto"><span>Send safe cards to the foundations automatically</span></label>
     <div class="row">
@@ -386,23 +412,33 @@ details.how p{font-size:14px;margin:6px 0 0}
       <p>Tap a card once and it moves to the best spot: a foundation first, then a matching column, then a free cell. To choose the spot yourself, drag the card or run of cards. Moving a run needs enough free cells and empty columns.</p>
     </details>
   </section>
-  <section id="winDlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
-    <h2 id="winTitle">Solved</h2>
-    <p id="winText"></p>
-    <input id="chMsg" class="chmsg" type="text" maxlength="80" placeholder="Add a message to your challenge (optional)" aria-label="Challenge message">
-    <div class="actions">
-      <button class="btn solid" id="btnReply" type="button" hidden>Send it back</button>
-      <button class="btn solid" id="btnWinNew" type="button">New deal</button>
-      <button class="btn soft" id="btnShare" type="button">Share result</button>
-      <button class="btn soft" id="btnChallenge" type="button">Challenge a friend</button>
-      <button class="btn soft" id="btnWinDaily" type="button" hidden>Play today’s deal</button>
-      <button class="btn soft needs-api" id="btnWinBoard" type="button">Leaderboard</button>
-      <button class="btn soft" id="btnWinReview" type="button">Review game</button>
-      <button class="btn soft" id="btnWinReplay" type="button">Replay this deal</button>
+  <section id="winDlg" class="dlg chdlg windlg" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+    <div id="winMain">
+      <p class="chkick" id="winKick">Solved</p>
+      <h2 id="winTitle"><span class="chscore" id="winScore"></span></h2>
+      <p class="chmeta" id="winMeta"></p>
+      <p class="winnote" id="winNote" hidden></p>
+      <div class="wbtns">
+        <button class="btn solid" id="btnChallenge" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg><span id="chBtnLabel">Challenge a friend</span></button>
+        <button class="btn soft" id="btnWinReview" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Review game</button>
+        <button class="btn soft" id="btnWinNew" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 9v6M9 12h6"/></svg>New deal</button>
+      </div>
     </div>
+    <div id="winShare" hidden>
+      <p class="chkick" id="shareKick">Challenge a friend</p>
+      <div class="mini"><span class="chscore" id="shareScore"></span><span class="chmeta" id="shareMeta"></span></div>
+      <label class="flbl" for="chName">Your name</label>
+      <input id="chName" class="chmsg" type="text" maxlength="20" placeholder="So they know who to beat" autocomplete="nickname" enterkeyhint="next">
+      <label class="flbl" for="chMsg">Message (optional)</label>
+      <input id="chMsg" class="chmsg" type="text" maxlength="80" placeholder="Bet you can’t beat this" enterkeyhint="send">
+      <div class="wbtns">
+        <button class="btn solid" id="btnSend" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg><span id="sendLabel">Send challenge</span></button>
+      </div>
       <div id="shareBox" class="sharebox" hidden>
-      <input id="shareUrl" type="text" readonly aria-label="Challenge link">
-      <button class="btn soft" id="btnCopy" type="button">Copy</button>
+        <input id="shareUrl" type="text" readonly aria-label="Challenge link">
+        <button class="btn soft" id="btnCopy" type="button">Copy</button>
+      </div>
+      <button class="btn linkbtn" id="btnBack" type="button">Back</button>
     </div>
   </section>
   <section id="recDlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="recTitle" hidden>
@@ -420,6 +456,24 @@ details.how p{font-size:14px;margin:6px 0 0}
     <h2 id="infoTitle">About this deal</h2>
     <div id="infoBody"></div>
     <button class="btn soft close" id="infoClose" type="button">Close</button>
+  </section>
+  <section id="chDlg" class="dlg chdlg" role="dialog" aria-modal="true" aria-labelledby="chTitle" hidden>
+    <p class="chkick" id="chKick">Challenge</p>
+    <h2 id="chTitle"><span id="chBy"></span> <span id="chVerb">scored</span><span class="chscore" id="chScore"></span></h2>
+    <p class="chmeta" id="chMeta"></p>
+    <p class="chquote" id="chQuote" hidden></p>
+    <p class="chsub">Can you beat them?</p>
+    <button class="btn solid" id="btnBegin" type="button">Begin</button>
+  </section>
+  <section id="instDlg" class="dlg chdlg instdlg" role="dialog" aria-modal="true" aria-labelledby="instTitle" hidden>
+    <div class="instic" aria-hidden="true"><span class="c1">♥</span><span class="c2">♠</span></div>
+    <h2 id="instTitle">Put FreeCell on your Home Screen</h2>
+    <p class="chmeta">It opens full screen, like an app, and works offline.</p>
+    <ol class="steps2" id="instSteps"></ol>
+    <div class="wbtns">
+      <button class="btn solid" id="btnInstGo" type="button" hidden>Add to Home Screen</button>
+      <button class="btn soft" id="btnInstLater" type="button">Got it</button>
+    </div>
   </section>
   <section id="lbDlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
     <h2 id="lbTitle">Leaderboard</h2>
@@ -1105,6 +1159,7 @@ function findAnyFoundation() {
   ok.sort((a, b) => rank(a) - rank(b));
   return ok.length ? ok[0] : null;
 }
+const allSorted = () => G.cols.every((c, i) => isSeq(i, 0));
 const foundTotal = () => G.found.reduce((n, p) => n + p.length, 0);
 async function sendToFoundation(id, pause = 170) {
   const l = loc(id);
@@ -1119,13 +1174,14 @@ async function afterMove() {
   try {
     let id;
     if (settings.auto) {
-      if (findSafe() != null) await sleep(reduceMotion ? 0 : 320);
-      while (token === G && !G.won && (id = findSafe()) != null) await sendToFoundation(id);
+      if (findSafe() != null && !allSorted()) await sleep(reduceMotion ? 0 : 320);
+      while (token === G && !G.won && !allSorted() && (id = findSafe()) != null) await sendToFoundation(id);
     }
-    if (token === G && !G.won && foundTotal() < 52 && G.cols.every((c, i) => isSeq(i, 0))) {
-      await sleep(reduceMotion ? 0 : 160);
-      motionScale = .28;
-      while (token === G && !G.won && (id = findAnyFoundation()) != null) await sendToFoundation(id, 22);
+    if (token === G && !G.won && foundTotal() < 52 && allSorted()) {
+      // the game is won: sweep everything up quickly
+      await sleep(reduceMotion ? 0 : 60);
+      motionScale = .2;
+      while (token === G && !G.won && (id = findAnyFoundation()) != null) await sendToFoundation(id, 14);
     }
   } finally {
     motionScale = 1;
@@ -1152,8 +1208,8 @@ function autoMove(s) {
     ds.find(d => d.t === 'found') ||
     (isKing && ds.find(d => d.t === 'col' && !G.cols[d.i].length)) ||
     ds.find(d => d.t === 'col' && G.cols[d.i].length) ||
-    ds.find(d => d.t === 'cell') ||
-    ds.find(d => d.t === 'col');
+    (s.t !== 'col' || G.cols[s.i].length > cards.length ? ds.find(d => d.t === 'col') : null) ||
+    ds.find(d => d.t === 'cell');
   // a lone card can still step aside into a free cell
   if (!pick && s.t === 'col' && cards.length === 1 && freeCount() > 0) pick = { t: 'cell', i: G.cells.indexOf(null) };
   if (pick) { userMove(s, pick); return; }
@@ -1174,29 +1230,27 @@ function win() {
   G.score = scoreOf(G.moves, G.elapsed);
   if (stats.bestScore == null || G.score > stats.bestScore) { stats.bestScore = G.score; notes.unshift('best score'); }
   store.set('fc:stats', stats);
-  $('#winText').textContent =
-    `Score ${fmtScore(G.score)}: deal #${G.seed} solved in ${G.moves} moves and ${fmt(G.elapsed)}.` +
-    (notes.length ? ` That's your ${notes.join(' and ')}.` : '') +
-    (stats.streak > 1 ? ` ${stats.streak} wins in a row.` : '');
   const ch = G.challenge;
-  if (ch && ch.seed === G.seed && !ch.score && ch.beat) $('#winText').textContent += G.moves < ch.beat ? ` You beat ${ch.by}'s ${ch.beat} moves!` : G.moves === ch.beat ? ` You tied ${ch.by}'s ${ch.beat} moves.` : ` ${ch.by}'s ${ch.beat} moves still stands.`;
-  if (ch && ch.seed === G.seed && ch.score) $('#winText').textContent += G.score > ch.score ? ` You beat ${ch.by}'s ${fmtScore(ch.score)}!` : G.score === ch.score ? ` You tied ${ch.by}'s ${fmtScore(ch.score)}.` : ` ${ch.by}'s ${fmtScore(ch.score)} still stands.`;
+  const vs = !!(ch && ch.seed === G.seed && (ch.score || ch.beat));
+  let note = '', good = false;
+  if (vs && ch.score) { note = G.score > ch.score ? `You beat ${ch.by}’s ${fmtScore(ch.score)}!` : G.score === ch.score ? `You tied ${ch.by}’s ${fmtScore(ch.score)}.` : `${ch.by}’s ${fmtScore(ch.score)} still stands.`; good = G.score >= ch.score; }
+  else if (vs) { note = G.moves < ch.beat ? `You beat ${ch.by}’s ${ch.beat} moves!` : G.moves === ch.beat ? `You tied ${ch.by}’s ${ch.beat} moves.` : `${ch.by}’s ${ch.beat} moves still stands.`; good = G.moves <= ch.beat; }
   if (G.daily) {
     const d = recordDaily(), streak = currentStreak();
-    $('#winText').textContent = `Daily #${G.daily.n} solved! ` + $('#winText').textContent.replace(`: deal #${G.seed} solved in`, ' in') +
-      (d.first && streak ? ` Daily streak: ${streak} day${streak === 1 ? '' : 's'}.` : '') +
-      (!d.first && d.prev && d.improved ? ' A new best for today.' : '');
+    if (!note && d.first && streak > 1) { note = `${streak}-day daily streak`; good = true; }
+    else if (!note && !d.first && d.improved) { note = 'A new best for today'; good = true; }
   }
-  $('#btnWinDaily').hidden = !!(G.daily && G.daily.date === todayStr()) || !!daily.results[todayStr()];
-  // answering a challenge: offer to send it straight back
-  const replying = !!(ch && ch.seed === G.seed && (ch.score || ch.beat));
-  $('#btnReply').hidden = !replying;
-  $('#btnWinNew').className = replying ? 'btn soft' : 'btn solid';
-  if (replying) $('#btnReply').textContent = `Send it back to ${ch.by}`;
+  if (!note && notes[0] === 'best score' && stats.won > 1) { note = 'Your best score yet'; good = true; }
+  $('#winKick').textContent = G.daily ? `Solved · Daily #${G.daily.n}` : `Solved · Deal #${G.seed}`;
+  $('#winScore').textContent = fmtScore(G.score);
+  $('#winMeta').textContent = `${G.moves} moves in ${fmt(G.elapsed)}`;
+  const wn = $('#winNote'); wn.textContent = note; wn.hidden = !note; wn.classList.toggle('good', good);
+  $('#chBtnLabel').textContent = vs ? `Send it back to ${ch.by}` : 'Challenge a friend';
+  $('#winMain').hidden = false; $('#winShare').hidden = true;
   $('#chMsg').value = '';
   sfx('win');
   $('#shareBox').hidden = true;
-  submitScore().then(res => { if (res && res.rank) $('#winText').textContent += ` You're #${res.rank} of ${res.total} on this deal.`; });
+  submitScore().then(res => { if (res && res.rank && !wn.textContent) { wn.textContent = `#${res.rank} of ${res.total} on this deal`; wn.hidden = false; } });
   updateHud();
   finale();
   winT = setTimeout(() => openDlg('winDlg'), reduceMotion ? 300 : 950);
@@ -1534,7 +1588,7 @@ $('#btnReview').addEventListener('click', () => { closeDlgs(); enterReview(); })
 $('#btnWinReview').addEventListener('click', () => { closeDlgs(); enterReview(); });
 
 /* ---------- dialogs & controls ---------- */
-const scrim = $('#scrim'), menuDlg = $('#menuDlg'), winDlg = $('#winDlg'), lbDlg = $('#lbDlg'), recDlg = $('#recDlg'), infoDlg = $('#infoDlg');
+const scrim = $('#scrim'), menuDlg = $('#menuDlg'), winDlg = $('#winDlg'), lbDlg = $('#lbDlg'), recDlg = $('#recDlg'), infoDlg = $('#infoDlg'), chDlg = $('#chDlg'), instDlg = $('#instDlg');
 let lastFocus = null;
 function renderStats() {
   const rate = stats.played ? Math.round(stats.won / stats.played * 100) + '%' : '–';
@@ -1547,22 +1601,21 @@ function renderStats() {
 function openDlg(id) {
   lastFocus = document.activeElement;
   $('#toast').classList.remove('show');
-  if (id === 'menuDlg') { renderDailyStatus(); renderStats(); $('#optAuto').checked = settings.auto; $('#optSound').checked = settings.sound; $('#nameInput').value = settings.name || ''; }
-  scrim.hidden = false; menuDlg.hidden = id !== 'menuDlg'; winDlg.hidden = id !== 'winDlg'; lbDlg.hidden = id !== 'lbDlg'; recDlg.hidden = id !== 'recDlg'; infoDlg.hidden = id !== 'infoDlg';
-  const first = id === 'menuDlg' ? $('#btnDaily') : id === 'lbDlg' ? $('#lbClose') : id === 'recDlg' ? $('#btnRec') : id === 'infoDlg' ? $('#infoClose') : (!$('#btnReply').hidden ? $('#btnReply') : $('#btnWinNew'));
+  if (id === 'menuDlg') { renderDailyStatus(); renderStats(); $('#optAuto').checked = settings.auto; $('#optSound').checked = settings.sound; }
+  scrim.hidden = false; menuDlg.hidden = id !== 'menuDlg'; winDlg.hidden = id !== 'winDlg'; lbDlg.hidden = id !== 'lbDlg'; recDlg.hidden = id !== 'recDlg'; infoDlg.hidden = id !== 'infoDlg'; chDlg.hidden = id !== 'chDlg'; instDlg.hidden = id !== 'instDlg';
+  const first = id === 'instDlg' ? (installEvt ? $('#btnInstGo') : $('#btnInstLater')) : id === 'chDlg' ? $('#btnBegin') : id === 'menuDlg' ? $('#btnDaily') : id === 'lbDlg' ? $('#lbClose') : id === 'recDlg' ? $('#btnRec') : id === 'infoDlg' ? $('#infoClose') : $('#btnChallenge');
   setTimeout(() => first.focus(), 0);
 }
 function closeDlgs() {
-  scrim.hidden = true; menuDlg.hidden = true; winDlg.hidden = true; lbDlg.hidden = true; recDlg.hidden = true; infoDlg.hidden = true;
+  scrim.hidden = true; menuDlg.hidden = true; winDlg.hidden = true; lbDlg.hidden = true; recDlg.hidden = true; infoDlg.hidden = true; chDlg.hidden = true; instDlg.hidden = true;
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
-scrim.addEventListener('click', e => { if (e.target !== scrim) return; if (!menuDlg.hidden) closeDlgs(); else if (!recDlg.hidden) closeRecorder(); else if (!lbDlg.hidden || !infoDlg.hidden) { closeDlgs(); if (G.won) openDlg('winDlg'); } });
+scrim.addEventListener('click', e => { if (e.target !== scrim) return; if (!chDlg.hidden) beginChallenge(); else if (!instDlg.hidden) closeDlgs(); else if (!menuDlg.hidden) closeDlgs(); else if (!recDlg.hidden) closeRecorder(); else if (!lbDlg.hidden || !infoDlg.hidden) { closeDlgs(); if (G.won) openDlg('winDlg'); } });
 $('#menu').addEventListener('click', () => openDlg('menuDlg'));
 $('#btnClose').addEventListener('click', closeDlgs);
-$('#btnNew').addEventListener('click', () => newDeal(randomSeed()));
+
 $('#btnRestart').addEventListener('click', () => newDeal(G.seed, G.daily));
 $('#btnWinNew').addEventListener('click', () => newDeal(randomSeed()));
-$('#btnWinReplay').addEventListener('click', () => newDeal(G.seed, G.daily));
 function playNumber() {
   const n = Number($('#dealInput').value);
   if (!Number.isInteger(n) || n < 1 || n > 999999) { toast('Enter a deal number from 1 to 999999.'); return; }
@@ -1728,6 +1781,8 @@ resizeBg(); setColors(settings.colors); applyTheme(); startBg();
 
 window.addEventListener('keydown', e => {
   if (!scrim.hidden) {
+    if (e.key === 'Escape' && !chDlg.hidden) { beginChallenge(); return; }
+    if (e.key === 'Escape' && !instDlg.hidden) { closeDlgs(); return; }
     if (e.key === 'Escape' && !recDlg.hidden) { closeRecorder(); return; }
     if (e.key === 'Escape' && (!menuDlg.hidden || !lbDlg.hidden || !infoDlg.hidden)) { const lb = !lbDlg.hidden || !infoDlg.hidden; closeDlgs(); if (lb && G.won) openDlg('winDlg'); }
     return;
@@ -1785,35 +1840,32 @@ async function shareOut(title, text, url, btn, label) {
   setTimeout(() => { btn.textContent = label; }, 2600);
   if (!copied) { $('#shareUrl').focus(); $('#shareUrl').select(); }
 }
-function shareResult() {
-  const u = new URL(shareBase());
-  u.searchParams.set('deal', G.seed);
-  if (G.daily) u.searchParams.set('day', G.daily.date);
-  const streak = G.daily && G.daily.date === todayStr() ? currentStreak() : 0;
-  const where = G.daily ? `FreeCell Daily #${G.daily.n}` : `FreeCell deal #${G.seed}`;
-  const text = `${where}: ${fmtScore(G.score)} (${G.moves} moves, ${fmt(G.elapsed)})` + (streak > 1 ? ` \u00b7 ${streak}-day streak` : '');
-  shareOut('FreeCell', text, u.toString(), $('#btnShare'), 'Share result');
-}
-function sendItBack() {
-  const ch = G.challenge, box = $('#chMsg');
-  if (!ch) return;
-  if (!box.value.trim()) {
+function openShareStep() {
+  const ch = G.challenge, vs = !!(ch && ch.seed === G.seed && (ch.score || ch.beat));
+  $('#shareKick').textContent = vs ? `Send it back to ${ch.by}` : 'Challenge a friend';
+  $('#shareScore').textContent = fmtScore(G.score);
+  $('#shareMeta').textContent = `${G.moves} moves · ${fmt(G.elapsed)}`;
+  $('#chName').value = settings.name || '';
+  if (vs && !$('#chMsg').value.trim()) {
     const r = ch.score ? Math.sign(G.score - ch.score) : Math.sign(ch.beat - G.moves);
-    box.value = r > 0 ? `Beat you, ${ch.by}! Your move.` : r === 0 ? `Tied you, ${ch.by}. Rematch?` : `Close one, ${ch.by}. Again?`;
+    $('#chMsg').value = r > 0 ? `Beat you, ${ch.by}! Your move.` : r === 0 ? `Tied you, ${ch.by}. Rematch?` : `Close one, ${ch.by}. Again?`;
   }
-  shareChallenge($('#btnReply'), `Send it back to ${ch.by}`);
+  $('#shareBox').hidden = true;
+  $('#winMain').hidden = true; $('#winShare').hidden = false;
+  setTimeout(() => (settings.name ? $('#btnSend') : $('#chName')).focus(), 0);
 }
-async function shareChallenge(btn, label) {
-  if (!(btn instanceof Element)) { btn = $('#btnChallenge'); label = 'Challenge a friend'; }
+function backFromShare() { $('#winShare').hidden = true; $('#winMain').hidden = false; $('#btnChallenge').focus(); }
+function saveName(v) { settings.name = (v || '').replace(/[<>]/g, '').trim().slice(0, 20); store.set('fc:settings', settings); }
+async function shareChallenge() {
+  saveName($('#chName').value);
   const u = new URL(shareBase());
   u.searchParams.set('deal', G.seed); u.searchParams.set('beat', G.moves); u.searchParams.set('t', G.elapsed); u.searchParams.set('by', playerName());
   if (G.daily) u.searchParams.set('day', G.daily.date);
   const note = $('#chMsg').value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 80);
   if (note) u.searchParams.set('msg', note);
-  const url = u.toString();
   const where = G.daily ? `FreeCell Daily #${G.daily.n}` : `FreeCell deal #${G.seed}`;
   const text = (note ? `${note} ` : '') + `I scored ${fmtScore(G.score)} on ${where} (${G.moves} moves, ${fmt(G.elapsed)}). Can you beat it?`;
-  await shareOut('FreeCell challenge', text, url, btn, label);
+  await shareOut('FreeCell challenge', text, u.toString(), $('#sendLabel'), 'Send challenge');
 }
 async function copyShareUrl() {
   const box = $('#shareUrl'), btn = $('#btnCopy');
@@ -1849,15 +1901,16 @@ async function openLeaderboard(seed) {
   } catch (e) { list.innerHTML = '<p class="lbnote">Couldn’t reach the leaderboard. Check your connection and try again.</p>'; }
 }
 document.querySelectorAll('.needs-api').forEach(el => { el.hidden = !API_URL; });
-$('#btnChallenge').addEventListener('click', () => shareChallenge());
-$('#btnShare').addEventListener('click', shareResult);
-$('#btnReply').addEventListener('click', sendItBack);
+$('#btnChallenge').addEventListener('click', openShareStep);
+$('#btnSend').addEventListener('click', shareChallenge);
+$('#btnBack').addEventListener('click', backFromShare);
 $('#btnCopy').addEventListener('click', copyShareUrl);
-$('#btnWinBoard').addEventListener('click', () => openLeaderboard(G.seed));
 $('#btnBoard').addEventListener('click', () => openLeaderboard(G.seed));
 $('#lbClose').addEventListener('click', () => { closeDlgs(); if (G.won) openDlg('winDlg'); });
 $('#optSound').addEventListener('change', e => { settings.sound = e.target.checked; store.set('fc:settings', settings); if (settings.sound) sfx('place'); });
-$('#nameInput').addEventListener('change', e => { settings.name = e.target.value.replace(/[<>]/g, '').trim().slice(0, 20); e.target.value = settings.name; store.set('fc:settings', settings); });
+$('#chName').addEventListener('change', e => { saveName(e.target.value); e.target.value = settings.name; });
+$('#chName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#chMsg').focus(); } });
+$('#chMsg').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); shareChallenge(); } });
 
 /* ---------- your own click sound ----------
    The player records a short sound (a tap, snap or click). It's trimmed to the moment of the
@@ -2119,31 +2172,38 @@ $('#btnInfo').addEventListener('click', () => { closeDlgs(); openInfo(); });
 /* ---------- Add to Home Screen ---------- */
 let installEvt = null;
 const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-function syncInstall() { $('#btnInstall').hidden = isInstalled(); }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
-window.addEventListener('appinstalled', () => { installEvt = null; syncInstall(); toast('Added. FreeCell is on your home screen.'); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (!instDlg.hidden) fillInstall(); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast('Added. FreeCell is on your Home Screen.'); });
 function installSteps() {
   const ua = navigator.userAgent, ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const share = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-  if (ios && /CriOS|FxiOS|EdgiOS/.test(ua)) return [`Tap the Share button ${share} (in the address bar or the ⋯ menu).`, 'Choose <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.'];
-  if (ios) return [`Tap the Share button ${share} at the bottom of Safari.`, 'Scroll down and choose <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.'];
-  if (/Android/.test(ua)) return ['Open your browser menu (⋮ at the top right).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', 'Confirm.'];
-  if (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) return ['In the menu bar, choose <b>File</b>.', 'Choose <b>Add to Dock</b>.'];
-  if (/Firefox/.test(ua)) return ['Desktop Firefox can’t install web apps.', 'Open this page in Chrome, Edge or Safari, or add it to your bookmarks.'];
-  return ['Look for the install icon at the right end of the address bar.', 'Or open the browser menu and choose <b>Install FreeCell</b>.'];
+  const share = '<svg class="shareic" viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  if (ios && /CriOS|FxiOS|EdgiOS/.test(ua)) return [`Tap Share ${share} in the address bar or the ⋯ menu`, 'Choose <b>Add to Home Screen</b>'];
+  if (ios) return [`Tap Share ${share} at the bottom of the screen`, 'Choose <b>Add to Home Screen</b>'];
+  if (/Android/.test(ua)) return ['Open the browser menu ⋮', 'Choose <b>Install app</b> or <b>Add to Home screen</b>'];
+  return ['Open the browser menu', 'Choose <b>Install FreeCell</b>'];
 }
-function openInstall() {
-  $('#infoTitle').textContent = 'Add to Home Screen';
-  $('#infoBody').innerHTML = '<p class="lbnote">FreeCell opens full screen, with its own icon, and works offline.</p><ol class="steps">' + installSteps().map(t => `<li>${t}</li>`).join('') + '</ol>';
-  openDlg('infoDlg');
+function fillInstall() {
+  const one = !!installEvt;
+  $('#instSteps').hidden = one;
+  $('#instSteps').innerHTML = one ? '' : installSteps().map((t, i) => `<li><b class="num">${i + 1}</b><span>${t}</span></li>`).join('');
+  $('#btnInstGo').hidden = !one;
+  $('#btnInstLater').textContent = one ? 'Not now' : 'Got it';
+  $('#btnInstLater').className = one ? 'btn linkbtn' : 'btn soft';
 }
-$('#btnInstall').addEventListener('click', async () => {
-  closeDlgs();
-  if (installEvt) { const e = installEvt; installEvt = null; e.prompt(); try { await e.userChoice; } catch (_) {} syncInstall(); return; }
-  openInstall();
+function maybeOfferInstall() {
+  if (isInstalled() || store.get('fc:installAsked', false)) return;
+  const phone = matchMedia('(pointer: coarse)').matches;
+  if (!phone && !installEvt) return;
+  if (!scrim.hidden || G.started) return;
+  store.set('fc:installAsked', true);
+  fillInstall(); openDlg('instDlg');
+}
+$('#btnInstGo').addEventListener('click', async () => {
+  const e = installEvt; closeDlgs();
+  if (!e) return;
+  installEvt = null; e.prompt(); try { await e.userChoice; } catch (_) {}
 });
-matchMedia('(display-mode: standalone)').addEventListener?.('change', syncInstall);
-syncInstall();
+$('#btnInstLater').addEventListener('click', closeDlgs);
 if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
 $('#infoClose').addEventListener('click', () => { closeDlgs(); if (G.won) openDlg('winDlg'); });
 
@@ -2204,12 +2264,10 @@ async function startDaily(ds) {
 }
 function renderDailyStatus() {
   const ds = todayStr(), n = dailyNumber(ds), r = daily.results[ds], streak = currentStreak();
-  $('#btnDaily').textContent = r ? `Play Daily #${n} again` : `Play today’s deal · Daily #${n}`;
-  $('#dailyStatus').textContent = (r ? `Solved today: ${fmtScore(r.score)} (${r.moves} moves, ${fmt(r.secs)}).` : 'Not solved yet today. Everyone gets the same deal.') +
-    (streak ? ` Daily streak: ${streak} day${streak === 1 ? '' : 's'}.` : '');
+  $('#btnDaily').textContent = r ? 'Play again' : 'Today’s game';
 }
 $('#btnDaily').addEventListener('click', () => startDaily());
-$('#btnWinDaily').addEventListener('click', () => startDaily());
+$('#btnRandom').addEventListener('click', () => { closeDlgs(); newDeal(randomSeed()); });
 
 /* ---------- iPhone zoom protection ----------
    Safari on iPhone ignores maximum-scale / user-scalable in the browser, and
@@ -2282,10 +2340,41 @@ if (incoming) {
   const msg = incoming.score ? `${incoming.by} challenges you: beat ${fmtScore(incoming.score)} (${incoming.beat} moves, ${fmt(incoming.secs)}) on ${label}`
     : incoming.beat ? `${incoming.by} challenges you: beat ${incoming.beat} moves on deal #${incoming.seed}` : `Deal #${incoming.seed}`;
   const full = incoming.msg ? `${incoming.by}: \u201c${incoming.msg}\u201d ` + msg.replace(`${incoming.by} challenges you: b`, 'B') : msg;
-  setTimeout(() => toast(full, incoming.msg ? 9000 : 7000), 1800);
+  if (!incoming.beat) setTimeout(() => toast(full, 7000), 1800);
 }
 updateHud();
-requestAnimationFrame(() => playDeal());
+let dealt = false;
+const dealNow = () => { if (dealt) return; dealt = true; requestAnimationFrame(() => playDeal()); };
+function beginChallenge() { closeDlgs(); sfx('ui'); dealNow(); }
+$('#btnBegin').addEventListener('click', beginChallenge);
+if (incoming && incoming.beat) {
+  const label = incoming.day ? `Daily #${dailyNumber(incoming.day)}` : `Deal #${incoming.seed}`;
+  $('#chKick').textContent = `Challenge · ${label}`;
+  $('#chBy').textContent = incoming.by;
+  const sc = $('#chScore');
+  if (incoming.score) {
+    $('#chVerb').textContent = 'scored';
+    $('#chMeta').textContent = `${incoming.beat} moves in ${fmt(incoming.secs)}`;
+    const target = incoming.score, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) sc.textContent = fmtScore(target);
+    else {
+      const t0 = performance.now(), dur = 1100;
+      sc.textContent = fmtScore(0);
+      (function count(now) {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        sc.textContent = fmtScore(Math.round(target * e));
+        if (k < 1) requestAnimationFrame(count);
+      })(t0);
+    }
+  } else {
+    $('#chVerb').textContent = 'solved it in';
+    sc.textContent = `${incoming.beat} moves`;
+    $('#chMeta').textContent = '';
+  }
+  const q = $('#chQuote');
+  q.hidden = !incoming.msg; q.textContent = incoming.msg ? `“${incoming.msg}”` : '';
+  setTimeout(() => openDlg('chDlg'), 350);
+} else { dealNow(); setTimeout(maybeOfferInstall, reduceMotion ? 600 : 2200); }
 })();
 </script>
 </body>
