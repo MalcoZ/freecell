@@ -1,29 +1,32 @@
 <!DOCTYPE html>
-<html lang="en"><!-- build 30 -->
+<html lang="en" data-theme="dark"><!-- build 37 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FreeCell">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="dark">
 <meta name="darkreader-lock">
-<meta name="theme-color" content="#a6b2c4">
+<meta name="theme-color" content="#0b111d">
 <title>FreeCell</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&display=swap" rel="stylesheet">
-<script>(function(){var t='auto';try{t=JSON.parse(localStorage.getItem('fc:settings')||'{}').theme||'auto'}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<script>document.documentElement.setAttribute('data-theme','dark')</script>
 <style>
 :root{
   --base-top:#f1f2f5; --base-bot:#f1f2f5; --pat:rgba(17,20,30,.085);
-  --glass:#ffffff; --glass-line:rgba(17,20,30,.09); --chip:#ffffff;
+  --glass:#eef2f8; --glass-line:rgba(17,20,30,.09); --chip:#eef2f8;
   --ink:#14161d; --ink-soft:#6a7080;
-  --slot-bg:rgba(255,255,255,.3); --slot-line:rgba(17,20,30,.13);
-  --card:#ffffff; --card-edge:rgba(17,20,30,.12); --red:#d93047; --black:#14161d; --glass-a:rgba(255,255,255,.56); --grain:.28;
+  --slot-bg:rgba(255,255,255,.2); --slot-line:rgba(17,20,30,.13);
+  --card:#f5f7fb; --card-edge:rgba(17,20,30,.12); --red:#d93047; --black:#14161d; --glass-a:rgba(236,241,249,.6); --grain:.28;
   --accent:#2f5bea; --accent-soft:rgba(47,91,234,.16); --accent-ink:#ffffff;
-  --sh:rgba(17,20,30,.22); --scrim:rgba(17,20,30,.40); --panel:#ffffff;
+  --sh:rgba(17,20,30,.22); --scrim:rgba(17,20,30,.40); --panel:#eef2f8;
   --ease:cubic-bezier(.4,0,.1,1);
   color-scheme:light;
   box-sizing:border-box;
@@ -36,7 +39,7 @@
     --glass:#1c1f26; --glass-line:rgba(255,255,255,.08); --chip:#1c1f26;
     --ink:#f1f3f7; --ink-soft:#aab1c2;
     --slot-bg:rgba(255,255,255,.09); --slot-line:rgba(255,255,255,.26);
-    --card:#30353f; --card-edge:rgba(255,255,255,.18); --red:#ff6b7d; --black:#eef0f5; --glass-a:rgba(24,27,36,.54); --grain:.32;
+    --card:#d6dbe4; --card-edge:rgba(0,0,0,.28); --red:#c0313e; --black:#171a22; --glass-a:rgba(24,27,36,.54); --grain:.32;
     --accent:#7a9bff; --accent-soft:rgba(122,155,255,.22); --accent-ink:#0b1020;
     --sh:rgba(0,0,0,.55); --scrim:rgba(0,0,0,.55); --panel:#1c1f26;
   }
@@ -47,13 +50,13 @@
   --glass:#1c1f26; --glass-line:rgba(255,255,255,.08); --chip:#1c1f26;
   --ink:#f1f3f7; --ink-soft:#aab1c2;
   --slot-bg:rgba(255,255,255,.09); --slot-line:rgba(255,255,255,.26);
-  --card:#30353f; --card-edge:rgba(255,255,255,.18); --red:#ff6b7d; --black:#eef0f5; --glass-a:rgba(24,27,36,.54); --grain:.32;
+  --card:#d6dbe4; --card-edge:rgba(0,0,0,.28); --red:#c0313e; --black:#171a22; --glass-a:rgba(24,27,36,.54); --grain:.32;
   --accent:#7a9bff; --accent-soft:rgba(122,155,255,.22); --accent-ink:#0b1020;
   --sh:rgba(0,0,0,.55); --scrim:rgba(0,0,0,.55); --panel:#1c1f26;
 }
 *,*::before,*::after{box-sizing:border-box}
 /* Some browsers darken every page themselves, e.g. Firefox's Website Dark Mode inverts the colors.
-   This game has its own dark theme, so those filters are cancelled here and Theme in the Menu decides. */
+   This game is designed dark already, so those filters are cancelled here. */
 :root:root,:root:root body{filter:none!important;-webkit-filter:none!important}
 :root:root img,:root:root video,:root:root picture,:root:root svg,:root:root canvas:not(.bgfx){filter:none!important;-webkit-filter:none!important}
 *{touch-action:manipulation;-webkit-touch-callout:none}
@@ -176,6 +179,7 @@ body{
 body.reviewing .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 62px)}
 
 /* dialogs */
+.steps{margin:6px 0 4px;padding-left:22px;display:grid;gap:8px;line-height:1.45}
 .scrim{
   position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;padding:16px;z-index:100;
   animation:fade .5s var(--ease);
@@ -231,6 +235,7 @@ body.reviewing .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 62px)}
 .swatch:focus-visible{outline:none}
 .swatch:focus-visible i{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
 .sharebox{display:flex;gap:8px;margin-bottom:16px}
+#btnReply{flex-basis:100%}
 .chmsg{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;font:600 16px 'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--slot-bg);border:1px solid var(--glass-line);border-radius:14px;padding:11px 13px;min-height:46px;-webkit-user-select:text;user-select:text}
 .chmsg::placeholder{color:var(--ink-soft);font-weight:500}
 .sharebox input{flex:1;min-width:0;font:600 16px 'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--slot-bg);border:1px solid var(--glass-line);border-radius:14px;padding:10px 12px;min-height:46px;-webkit-user-select:text;user-select:text}
@@ -247,6 +252,13 @@ details.how{margin-bottom:16px;font-size:14px;line-height:1.55}
 details.how summary{cursor:pointer;font-weight:700;padding:6px 0}
 details.how p{font-size:14px;margin:6px 0 0}
 .dlg .close{width:100%}
+.dlghead{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-24px -24px 14px;padding:24px 18px 10px 24px;background:var(--panel)}
+.dlghead h2{margin:0}
+.xbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--glass-line);color:var(--ink);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:background .3s var(--ease),transform .3s var(--ease)}
+.xbtn:hover{filter:brightness(1.1)}
+.xbtn:active{transform:scale(.92)}
+.xbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.xbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 @media (max-width:560px){
   .scrim{place-items:end center;padding:0}
   .dlg{border-radius:28px 28px 0 0;max-width:none;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));animation:sheet .8s var(--ease)}
@@ -331,7 +343,10 @@ details.how p{font-size:14px;margin:6px 0 0}
 
 <div id="scrim" class="scrim" hidden>
   <section id="menuDlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
-    <h2 id="menuTitle">Menu</h2>
+    <div class="dlghead">
+      <h2 id="menuTitle">Menu</h2>
+      <button class="xbtn" id="btnClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
     <div class="daily">
       <button class="btn solid" id="btnDaily" type="button">Play today’s deal</button>
       <p id="dailyStatus" class="dailystatus"></p>
@@ -341,19 +356,12 @@ details.how p{font-size:14px;margin:6px 0 0}
       <button class="btn soft" id="btnReview" type="button">Review this game</button>
       <button class="btn soft" id="btnInfo" type="button">About this deal</button>
       <button class="btn soft needs-api" id="btnBoard" type="button">Leaderboard for this deal</button>
+      <button class="btn soft" id="btnInstall" type="button">Add to Home Screen</button>
     </div>
     <div class="row">
       <span>Play deal number</span>
       <input id="dealInput" type="number" min="1" max="999999" inputmode="numeric" placeholder="1–999999" aria-label="Deal number">
       <button class="btn soft" id="btnPlay" type="button">Play</button>
-    </div>
-    <div class="row">
-      <span>Theme</span>
-      <div class="seg" role="group" aria-label="Theme">
-        <button type="button" data-theme-opt="light">Light</button>
-        <button type="button" data-theme-opt="dark">Dark</button>
-        <button type="button" data-theme-opt="auto">Auto</button>
-      </div>
     </div>
     <div class="row">
       <span>Your name</span>
@@ -377,14 +385,15 @@ details.how p{font-size:14px;margin:6px 0 0}
       <p>Restart starts this deal over. Deal new cards from the Menu.</p>
       <p>Tap a card once and it moves to the best spot: a foundation first, then a matching column, then a free cell. To choose the spot yourself, drag the card or run of cards. Moving a run needs enough free cells and empty columns.</p>
     </details>
-    <button class="btn soft close" id="btnClose" type="button">Close</button>
   </section>
   <section id="winDlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
     <h2 id="winTitle">Solved</h2>
     <p id="winText"></p>
     <input id="chMsg" class="chmsg" type="text" maxlength="80" placeholder="Add a message to your challenge (optional)" aria-label="Challenge message">
     <div class="actions">
+      <button class="btn solid" id="btnReply" type="button" hidden>Send it back</button>
       <button class="btn solid" id="btnWinNew" type="button">New deal</button>
+      <button class="btn soft" id="btnShare" type="button">Share result</button>
       <button class="btn soft" id="btnChallenge" type="button">Challenge a friend</button>
       <button class="btn soft" id="btnWinDaily" type="button" hidden>Play today’s deal</button>
       <button class="btn soft needs-api" id="btnWinBoard" type="button">Leaderboard</button>
@@ -1179,6 +1188,12 @@ function win() {
       (!d.first && d.prev && d.improved ? ' A new best for today.' : '');
   }
   $('#btnWinDaily').hidden = !!(G.daily && G.daily.date === todayStr()) || !!daily.results[todayStr()];
+  // answering a challenge: offer to send it straight back
+  const replying = !!(ch && ch.seed === G.seed && (ch.score || ch.beat));
+  $('#btnReply').hidden = !replying;
+  $('#btnWinNew').className = replying ? 'btn soft' : 'btn solid';
+  if (replying) $('#btnReply').textContent = `Send it back to ${ch.by}`;
+  $('#chMsg').value = '';
   sfx('win');
   $('#shareBox').hidden = true;
   submitScore().then(res => { if (res && res.rank) $('#winText').textContent += ` You're #${res.rank} of ${res.total} on this deal.`; });
@@ -1534,7 +1549,7 @@ function openDlg(id) {
   $('#toast').classList.remove('show');
   if (id === 'menuDlg') { renderDailyStatus(); renderStats(); $('#optAuto').checked = settings.auto; $('#optSound').checked = settings.sound; $('#nameInput').value = settings.name || ''; }
   scrim.hidden = false; menuDlg.hidden = id !== 'menuDlg'; winDlg.hidden = id !== 'winDlg'; lbDlg.hidden = id !== 'lbDlg'; recDlg.hidden = id !== 'recDlg'; infoDlg.hidden = id !== 'infoDlg';
-  const first = id === 'menuDlg' ? $('#btnDaily') : id === 'lbDlg' ? $('#lbClose') : id === 'recDlg' ? $('#btnRec') : id === 'infoDlg' ? $('#infoClose') : $('#btnWinNew');
+  const first = id === 'menuDlg' ? $('#btnDaily') : id === 'lbDlg' ? $('#lbClose') : id === 'recDlg' ? $('#btnRec') : id === 'infoDlg' ? $('#infoClose') : (!$('#btnReply').hidden ? $('#btnReply') : $('#btnWinNew'));
   setTimeout(() => first.focus(), 0);
 }
 function closeDlgs() {
@@ -1564,7 +1579,7 @@ hintBtn.addEventListener('click', showHint);
    Every Scene press picks a new palette and a new composition (layout, shapes, motion). */
 const bgCanvas = $('#bg'), bgCtx = bgCanvas.getContext('2d');
 const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => settings.theme === 'dark' || (settings.theme === 'auto' && darkMQ.matches);
+const isDark = () => true;   // the game is dark only
 let bgW = 0, bgH = 0, scene = null, prevScene = null, bgRaf = 0, bgLast = 0;
 const TAU = Math.PI * 2;
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -1574,7 +1589,7 @@ const BG_SCALE = 3;
 /* Curated scenes. Each has a light and a dark version: a ground color (g) and three pool colors (a, b, c).
    Pools differ from the ground in hue more than brightness, so the cards always stand out. No reds or pinks. */
 const SCENES = [
-  { id: 'slate', name: 'Slate', light: { g: '#a6b2c4', a: '#8496b2', b: '#bdb5a3', c: '#9cadbf' }, dark: { g: '#101725', a: '#1c2c48', b: '#28233d', c: '#15243a' } },
+  { id: 'slate', name: 'Slate', light: { top: '#7f8bb8', g: '#a8b0d2', a: '#7380b3', b: '#a9b4dd', c: '#8e98c6' }, dark: { top: '#0b111d', g: '#121b2d', a: '#1c2c4a', b: '#1a2540', c: '#15243a' } },
 ];
 // Where the color pools sit (centers and radii as fractions of the screen). Kept low and at the edges, away from the cards.
 const LAYOUT_TALL = [ // phones and narrow windows
@@ -1617,7 +1632,9 @@ function drawScene(sc, time, alpha) {
   const c = bgCtx, pal = sc.def[isDark() ? 'dark' : 'light'];
   const pools = bgW / Math.max(bgH, 1) < .9 ? sc.tall : sc.wide;
   c.globalAlpha = alpha;
-  c.fillStyle = pal.g; c.fillRect(0, 0, bgW, bgH);
+  const ground = c.createLinearGradient(0, 0, 0, bgH);
+  ground.addColorStop(0, pal.top || pal.g); ground.addColorStop(1, pal.g);
+  c.fillStyle = ground; c.fillRect(0, 0, bgW, bgH);
   for (const p of pools) {
     const x = bgW * (p.x + .03 * Math.sin(time * p.fx + p.px)), y = bgH * (p.y + .02 * Math.cos(time * p.fy + p.py));
     const rx = bgW * p.rx, ry = bgH * p.ry, col = pal[p.k];
@@ -1638,7 +1655,7 @@ function applyPalette() {
   st.setProperty('--accent-soft', dark ? `hsla(${h},55%,72%,.24)` : `hsla(${h},45%,34%,.16)`);
   st.setProperty('--accent-ink', dark ? '#0d1020' : '#ffffff');
   const tc = document.querySelector('meta[name="theme-color"]');
-  if (tc) tc.setAttribute('content', pal.g);
+  if (tc) tc.setAttribute('content', pal.top || pal.g);
   renderSwatches();
 }
 function renderSwatches() {
@@ -1702,7 +1719,6 @@ function cancelForcedDark() {
 setInterval(cancelForcedDark, 1200);
 window.addEventListener('pageshow', cancelForcedDark);
 window.addEventListener('resize', resizeBg);
-if (darkMQ.addEventListener) darkMQ.addEventListener('change', () => { if (settings.theme === 'auto') applyTheme(); });
 document.querySelectorAll('[data-theme-opt]').forEach(b => b.addEventListener('click', () => { settings.theme = b.dataset.themeOpt; store.set('fc:settings', settings); applyTheme(); }));
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { cancelAnimationFrame(bgRaf); bgRaf = 0; } else startBg();
@@ -1756,25 +1772,48 @@ function readChallenge() {
     return { seed, beat: ok ? beat : null, secs: tOk ? secs : null, score: ok && tOk ? scoreOf(beat, secs) : null, by: (q.get('by') || 'A friend').slice(0, 20), msg, day };
   } catch (e) { return null; }
 }
-async function shareChallenge() {
-  const u = new URL(shareBase());
-  u.searchParams.set('deal', G.seed); u.searchParams.set('beat', G.moves); u.searchParams.set('t', G.elapsed); u.searchParams.set('by', playerName());
-  if (G.daily) u.searchParams.set('day', G.daily.date);
-  const note = $('#chMsg').value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 80);
-  if (note) u.searchParams.set('msg', note);
-  const url = u.toString(), btn = $('#btnChallenge');
-  const where = G.daily ? `FreeCell Daily #${G.daily.n}` : `FreeCell deal #${G.seed}`;
-  const text = (note ? `${note} ` : '') + `I scored ${fmtScore(G.score)} on ${where} (${G.moves} moves, ${fmt(G.elapsed)}). Can you beat it?`;
+// share via the phone's share sheet, or copy, or show the link to copy by hand
+async function shareOut(title, text, url, btn, label) {
   if (navigator.share) {
-    try { await navigator.share({ title: 'FreeCell challenge', text, url }); return; }
+    try { await navigator.share({ title, text, url }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
   }
   let copied = false;
   try { await navigator.clipboard.writeText(`${text} ${url}`); copied = true; } catch (e) {}
   $('#shareUrl').value = url; $('#shareBox').hidden = false;
-  btn.textContent = copied ? 'Link copied' : 'Copy the link below';
-  setTimeout(() => { btn.textContent = 'Challenge a friend'; }, 2600);
+  btn.textContent = copied ? 'Copied' : 'Copy the link below';
+  setTimeout(() => { btn.textContent = label; }, 2600);
   if (!copied) { $('#shareUrl').focus(); $('#shareUrl').select(); }
+}
+function shareResult() {
+  const u = new URL(shareBase());
+  u.searchParams.set('deal', G.seed);
+  if (G.daily) u.searchParams.set('day', G.daily.date);
+  const streak = G.daily && G.daily.date === todayStr() ? currentStreak() : 0;
+  const where = G.daily ? `FreeCell Daily #${G.daily.n}` : `FreeCell deal #${G.seed}`;
+  const text = `${where}: ${fmtScore(G.score)} (${G.moves} moves, ${fmt(G.elapsed)})` + (streak > 1 ? ` \u00b7 ${streak}-day streak` : '');
+  shareOut('FreeCell', text, u.toString(), $('#btnShare'), 'Share result');
+}
+function sendItBack() {
+  const ch = G.challenge, box = $('#chMsg');
+  if (!ch) return;
+  if (!box.value.trim()) {
+    const r = ch.score ? Math.sign(G.score - ch.score) : Math.sign(ch.beat - G.moves);
+    box.value = r > 0 ? `Beat you, ${ch.by}! Your move.` : r === 0 ? `Tied you, ${ch.by}. Rematch?` : `Close one, ${ch.by}. Again?`;
+  }
+  shareChallenge($('#btnReply'), `Send it back to ${ch.by}`);
+}
+async function shareChallenge(btn, label) {
+  if (!(btn instanceof Element)) { btn = $('#btnChallenge'); label = 'Challenge a friend'; }
+  const u = new URL(shareBase());
+  u.searchParams.set('deal', G.seed); u.searchParams.set('beat', G.moves); u.searchParams.set('t', G.elapsed); u.searchParams.set('by', playerName());
+  if (G.daily) u.searchParams.set('day', G.daily.date);
+  const note = $('#chMsg').value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 80);
+  if (note) u.searchParams.set('msg', note);
+  const url = u.toString();
+  const where = G.daily ? `FreeCell Daily #${G.daily.n}` : `FreeCell deal #${G.seed}`;
+  const text = (note ? `${note} ` : '') + `I scored ${fmtScore(G.score)} on ${where} (${G.moves} moves, ${fmt(G.elapsed)}). Can you beat it?`;
+  await shareOut('FreeCell challenge', text, url, btn, label);
 }
 async function copyShareUrl() {
   const box = $('#shareUrl'), btn = $('#btnCopy');
@@ -1810,7 +1849,9 @@ async function openLeaderboard(seed) {
   } catch (e) { list.innerHTML = '<p class="lbnote">Couldn’t reach the leaderboard. Check your connection and try again.</p>'; }
 }
 document.querySelectorAll('.needs-api').forEach(el => { el.hidden = !API_URL; });
-$('#btnChallenge').addEventListener('click', shareChallenge);
+$('#btnChallenge').addEventListener('click', () => shareChallenge());
+$('#btnShare').addEventListener('click', shareResult);
+$('#btnReply').addEventListener('click', sendItBack);
 $('#btnCopy').addEventListener('click', copyShareUrl);
 $('#btnWinBoard').addEventListener('click', () => openLeaderboard(G.seed));
 $('#btnBoard').addEventListener('click', () => openLeaderboard(G.seed));
@@ -2074,6 +2115,36 @@ async function openInfo() {
 }
 $('#dealChip').addEventListener('click', openInfo);
 $('#btnInfo').addEventListener('click', () => { closeDlgs(); openInfo(); });
+
+/* ---------- Add to Home Screen ---------- */
+let installEvt = null;
+const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function syncInstall() { $('#btnInstall').hidden = isInstalled(); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+window.addEventListener('appinstalled', () => { installEvt = null; syncInstall(); toast('Added. FreeCell is on your home screen.'); });
+function installSteps() {
+  const ua = navigator.userAgent, ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const share = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  if (ios && /CriOS|FxiOS|EdgiOS/.test(ua)) return [`Tap the Share button ${share} (in the address bar or the ⋯ menu).`, 'Choose <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.'];
+  if (ios) return [`Tap the Share button ${share} at the bottom of Safari.`, 'Scroll down and choose <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.'];
+  if (/Android/.test(ua)) return ['Open your browser menu (⋮ at the top right).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', 'Confirm.'];
+  if (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) return ['In the menu bar, choose <b>File</b>.', 'Choose <b>Add to Dock</b>.'];
+  if (/Firefox/.test(ua)) return ['Desktop Firefox can’t install web apps.', 'Open this page in Chrome, Edge or Safari, or add it to your bookmarks.'];
+  return ['Look for the install icon at the right end of the address bar.', 'Or open the browser menu and choose <b>Install FreeCell</b>.'];
+}
+function openInstall() {
+  $('#infoTitle').textContent = 'Add to Home Screen';
+  $('#infoBody').innerHTML = '<p class="lbnote">FreeCell opens full screen, with its own icon, and works offline.</p><ol class="steps">' + installSteps().map(t => `<li>${t}</li>`).join('') + '</ol>';
+  openDlg('infoDlg');
+}
+$('#btnInstall').addEventListener('click', async () => {
+  closeDlgs();
+  if (installEvt) { const e = installEvt; installEvt = null; e.prompt(); try { await e.userChoice; } catch (_) {} syncInstall(); return; }
+  openInstall();
+});
+matchMedia('(display-mode: standalone)').addEventListener?.('change', syncInstall);
+syncInstall();
+if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
 $('#infoClose').addEventListener('click', () => { closeDlgs(); if (G.won) openDlg('winDlg'); });
 
 /* ---------- daily deal ----------
