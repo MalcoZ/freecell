@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><!-- build 40 -->
+<html lang="en" data-theme="dark"><!-- build 42 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1179,9 +1179,9 @@ async function afterMove() {
     }
     if (token === G && !G.won && foundTotal() < 52 && allSorted()) {
       // the game is won: sweep everything up quickly
-      await sleep(reduceMotion ? 0 : 60);
-      motionScale = .2;
-      while (token === G && !G.won && (id = findAnyFoundation()) != null) await sendToFoundation(id, 14);
+      await sleep(reduceMotion ? 0 : 130);
+      motionScale = .4;
+      while (token === G && !G.won && (id = findAnyFoundation()) != null) await sendToFoundation(id, 68);
     }
   } finally {
     motionScale = 1;
