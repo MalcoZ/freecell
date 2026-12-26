@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><!-- build 43 -->
+<html lang="en" data-theme="dark"><!-- build 44 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -337,22 +337,22 @@ details.how p{font-size:14px;margin:6px 0 0}
 /* ---------- Chuck mode: a green table and big, classic card faces ---------- */
 .bigp{display:none}
 :root[data-chuck]{
-  --base-bot:#23a550!important;--accent:#ffe27a!important;--accent-soft:rgba(255,226,122,.35)!important;--accent-ink:#10331d!important;
-  --glass:#0f4d28;--glass-a:rgba(7,70,33,.86);--glass-line:rgba(255,255,255,.14);--panel:#0f4a27;
+  --base-bot:#0d4c28!important;--accent:#ffe27a!important;--accent-soft:rgba(255,226,122,.35)!important;--accent-ink:#10331d!important;
+  --glass:#0a3a1f;--glass-a:rgba(5,42,21,.88);--glass-line:rgba(255,255,255,.14);--panel:#0a3a1f;--grain:.75;
   --ink:#fff;--ink-soft:#c3e2ce;--slot-bg:rgba(255,255,255,.09);
   --card:#fdfefe;--card-edge:rgba(10,40,70,.3);--red:#dc1f2e;--black:#141c4f;--sh:rgba(0,40,15,.4);--scrim:rgba(0,30,12,.55);
 }
-:root[data-chuck] body{background:linear-gradient(180deg,#179046,#2dbd62)}
-:root[data-chuck] .bgfx,:root[data-chuck] .grain,:root[data-chuck] .top h1{display:none}
+:root[data-chuck] body{background:radial-gradient(95% 62% at 50% 40%,#1a6e3c 0%,rgba(26,110,60,0) 100%),#0d4c28}
+:root[data-chuck] .bgfx,:root[data-chuck] .top h1{display:none}
 :root[data-chuck] .top{padding:8px 10px 4px}
 :root[data-chuck] .hud{width:100%;display:grid;grid-template-columns:auto 1fr 1fr 1fr;align-items:center;gap:4px}
 :root[data-chuck] .chip:not(.dealchip){display:flex;flex-direction:column;align-items:center;gap:0;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;order:0;color:#fff;text-shadow:0 1px 2px rgba(0,50,20,.55)}
 :root[data-chuck] .chip .lab{display:block;font-size:14px;font-weight:600;line-height:1.2}
 :root[data-chuck] .chip:not(.dealchip) b{font-size:19px;line-height:1.2}
 :root[data-chuck] .unit{display:none}
-:root[data-chuck] .slot{background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.75);color:#1a8a40}
-:root[data-chuck] .slot.col{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
-:root[data-chuck] .slot.found{align-content:center;gap:4%;color:#14793a}
+:root[data-chuck] .slot{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.55)}
+:root[data-chuck] .slot.col{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.22)}
+:root[data-chuck] .slot.found{align-content:center;gap:4%;color:#a5d3b5}
 :root[data-chuck] .slot.found::before{content:"A";font:600 calc(var(--cw)*.62)/1 Georgia,'Times New Roman',serif}
 :root[data-chuck] .slot.found svg{width:26%;opacity:.8}
 :root[data-chuck] .slot.target{background:var(--accent-soft);border-color:var(--accent)}
@@ -365,7 +365,7 @@ details.how p{font-size:14px;margin:6px 0 0}
 :root[data-chuck] .face{left:4%;right:4%;top:33%;bottom:3%;border:0;background:none;border-radius:calc(var(--cw)*.06)}
 :root[data-chuck] .face .fs{display:none}
 :root[data-chuck] .hud{max-width:720px;margin:0 auto}
-:root[data-chuck] .bar{border-radius:14px;padding:6px 4px;background:rgba(6,78,36,.92)}
+:root[data-chuck] .bar{border-radius:14px;padding:6px 4px;background:rgba(4,40,20,.92)}
 :root[data-chuck] .bar .btn{border-radius:10px;font-weight:700;text-shadow:0 1px 2px rgba(0,40,15,.6)}
 :root[data-chuck] .bar .btn svg{width:24px;height:24px}
 :root[data-chuck] #menu{order:0}:root[data-chuck] #btnRestart{order:1}:root[data-chuck] #hint{order:2}:root[data-chuck] #undo{order:3}
@@ -490,8 +490,8 @@ details.how p{font-size:14px;margin:6px 0 0}
     <dl class="stats" id="statsList"></dl>
     <details class="how">
       <summary>How to play</summary>
-      <p>Move every card to the four foundations at the top <span class="sideF">right</span>, building each suit from Ace up to King.</p>
-      <p>On the table, stack cards downward in alternating colors. The four free cells at the top <span class="sideC">left</span> each hold one card.</p>
+      <p>Move every card to the four foundations at the top left, building each suit from Ace up to King.</p>
+      <p>On the table, stack cards downward in alternating colors. The four free cells at the top right each hold one card.</p>
       <p>Moves make a soft pop. You can record your own sound in the Menu instead; it stays on this device.</p>
       <p>Today’s deal is the same for everyone on the same date, so you can compare scores with friends. Solve it on consecutive days to build a daily streak.</p>
       <p>Your score starts at 10,000 and drops 40 points per move and 2 points per second, so one move costs the same as 20 seconds. Fewer moves matter most.</p>
@@ -998,8 +998,8 @@ function layout(extraBoost) {
   const x0 = (W - (8 * cw + 7 * g)) / 2;
   const colY = pad + ch + rowGap;
   const colX = i => x0 + i * (cw + g);
-  // Chuck mode puts the foundations on the left and the free cells on the right
-  const cellX = i => colX(settings.chuck ? 4 + i : i), foundX = i => colX(settings.chuck ? i : 4 + i);
+  // foundations on the left, free cells on the right
+  const cellX = i => colX(4 + i), foundX = i => colX(i);
   let off = ch * 0.32;
   if (maxLen > 1) off = Math.max(ch * 0.1, Math.min(off, (H - pad - colY - ch) / (maxLen - 1)));
   geo = { cw, ch, off };
@@ -1853,7 +1853,7 @@ function applyPalette() {
   st.setProperty('--accent-soft', dark ? `hsla(${h},55%,72%,.24)` : `hsla(${h},45%,34%,.16)`);
   st.setProperty('--accent-ink', dark ? '#0d1020' : '#ffffff');
   const tc = document.querySelector('meta[name="theme-color"]');
-  if (tc) tc.setAttribute('content', settings.chuck ? '#179046' : pal.top || pal.g);
+  if (tc) tc.setAttribute('content', settings.chuck ? '#0d4c28' : pal.top || pal.g);
   renderSwatches();
 }
 function renderSwatches() {
@@ -1924,7 +1924,6 @@ document.addEventListener('visibilitychange', () => {
 document.querySelectorAll('[data-colors]').forEach(b => b.addEventListener('click', () => { settings.colors = b.dataset.colors; store.set('fc:settings', settings); setColors(settings.colors); }));
 function applyChuck() {
   document.documentElement.toggleAttribute('data-chuck', !!settings.chuck);
-  $('.sideF').textContent = settings.chuck ? 'left' : 'right'; $('.sideC').textContent = settings.chuck ? 'right' : 'left';
   applyPalette();
   if (settings.chuck) { cancelAnimationFrame(bgRaf); bgRaf = 0; } else startBg();
 }
