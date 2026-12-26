@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><!-- build 44 -->
+<html lang="en" data-theme="dark"><!-- build 45 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -490,8 +490,8 @@ details.how p{font-size:14px;margin:6px 0 0}
     <dl class="stats" id="statsList"></dl>
     <details class="how">
       <summary>How to play</summary>
-      <p>Move every card to the four foundations at the top left, building each suit from Ace up to King.</p>
-      <p>On the table, stack cards downward in alternating colors. The four free cells at the top right each hold one card.</p>
+      <p>Move every card to the four foundations at the top right, building each suit from Ace up to King.</p>
+      <p>On the table, stack cards downward in alternating colors. The four free cells at the top left each hold one card.</p>
       <p>Moves make a soft pop. You can record your own sound in the Menu instead; it stays on this device.</p>
       <p>Today’s deal is the same for everyone on the same date, so you can compare scores with friends. Solve it on consecutive days to build a daily streak.</p>
       <p>Your score starts at 10,000 and drops 40 points per move and 2 points per second, so one move costs the same as 20 seconds. Fewer moves matter most.</p>
@@ -998,8 +998,8 @@ function layout(extraBoost) {
   const x0 = (W - (8 * cw + 7 * g)) / 2;
   const colY = pad + ch + rowGap;
   const colX = i => x0 + i * (cw + g);
-  // foundations on the left, free cells on the right
-  const cellX = i => colX(4 + i), foundX = i => colX(i);
+  // free cells on the left, foundations on the right
+  const cellX = i => colX(i), foundX = i => colX(4 + i);
   let off = ch * 0.32;
   if (maxLen > 1) off = Math.max(ch * 0.1, Math.min(off, (H - pad - colY - ch) / (maxLen - 1)));
   geo = { cw, ch, off };
