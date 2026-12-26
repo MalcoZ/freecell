@@ -17,6 +17,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&display=swap" rel="stylesheet">
+<script>
+/* The game moved to Vercel. The old GitHub Pages address forwards there, keeping challenge links
+   intact and handing over this device's stats, settings and daily streak. */
+if (/github\.io$/.test(location.hostname)) {
+  var keep = {}, read = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  ['stats', 'settings', 'daily'].forEach(function (k) { var v = read('fc:' + k); if (v) keep[k] = v; });
+  var snd = read('fc:sound'); if (typeof snd === 'string' && snd.length < 200000) keep.sound = snd;
+  location.replace('https://freecell-alpha.vercel.app/' + location.search + (Object.keys(keep).length ? '#fc=' + encodeURIComponent(JSON.stringify(keep)) : ''));
+}
+</script>
 <script>document.documentElement.setAttribute('data-theme','dark')</script>
 <style>
 :root{
